@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="text-center mb-4">📝 新建项目申报</h2>
+        <form method="post">
+            <div class="mb-3">
+                <input type="text" name="title" class="form-control" placeholder="项目名称" required>
+            </div>
+            <div class="mb-3">
+                <textarea name="project_text" class="form-control" rows="5" placeholder="项目描述（详细说明）" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label>相关审批部门</label>
+                <select name="department_id" class="form-control" required>
+                    <option value="">请选择审批部门</option>
+                    {% for department in departments %}
+                    <option value="{{ department.id }}">{{ department.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100">提交申报</button>
+        </form>
+        <a href="/my_projects" class="btn btn-secondary mt-3">返回我的项目</a>
+        <a href="/" class="btn btn-secondary mt-3">返回首页</a>
+    </div>
+</div>
+{% endblock %}

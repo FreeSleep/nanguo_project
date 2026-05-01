@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📋 {{ page_title }}</h2>
+
+{% if projects %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>项目名称</th>
+            <th>申报人</th>
+            <th>所属部门</th>
+            <th>当前阶段</th>
+            <th>申报时间</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in projects %}
+        <tr>
+            <td>{{ p.title }}</td>
+            <td>{{ p.proposer_name }}</td>
+            <td>{{ p.department_name or '未设置' }}</td>
+            <td>{{ p.project_stage }}</td>
+            <td>{{ p.create_time }}</td>
+            <td>
+                <a href="/project_history/{{ p.id }}" class="btn btn-info btn-sm">查看历史记录</a>
+
+                <!-- 决策过期 → 只有部门负责人能看到重新申请决策按钮 -->
+                {% if p.current_stage == '未决策' %}
+                    <a href="/reapply_decision/{{ p.id }}" class="btn btn-warning btn-sm">🔄 重新申请决策</a>
+                {% endif %}
+
+                <!-- 未审批 或 驳回 → 只有申报人本人能看到 -->
+                {% if p.current_stage in ['未审批', '驳回'] and p.proposer_id == current_user_id %}
+                    <a href="/reapply_project/{{ p.id }}" class="btn btn-warning btn-sm">🔄 重新申请审批</a>
+                {% endif %}
+
+                <!-- 未验收 或 验收不通过 → 只有申报人本人能看到 -->
+                {% if p.current_stage in ['未验收', '验收不通过'] and p.proposer_id == current_user_id %}
+                    <a href="/reapply_acceptance/{{ p.id }}" class="btn btn-warning btn-sm">🔄 重新申请验收</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted">暂无项目</p>
+{% endif %}
+
+<div class="mt-4">
+    <a href="/export_projects" class="btn btn-primary">📊 导出项目</a>
+    <a href="/" class="btn btn-secondary">返回首页</a>
+</div>
+{% endblock %}

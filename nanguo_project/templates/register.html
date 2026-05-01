@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <h2 class="text-center mb-4">注册新用户（系统用户专用）</h2>
+
+        <form method="post">
+            <div class="mb-3">
+                <input type="text" name="username" class="form-control" placeholder="用户名" required>
+            </div>
+            <div class="mb-3">
+                <input type="password" name="password" class="form-control" placeholder="密码" required>
+            </div>
+            <div class="mb-3">
+                <select name="role" class="form-control" required>
+                    <option value="">选择角色</option>
+                    <option value="普通员工">普通员工</option>
+                    <option value="部门负责人">部门负责人</option>
+                    <option value="公司领导">公司领导</option>
+                    <!-- 管理员不能通过注册页面把自己设为管理员 -->
+                </select>
+            </div>
+            <div class="mb-3">
+                <select name="department_id" class="form-control" required>
+                    <option value="">选择所属部门</option>
+                    {% for department in departments %}
+                    <option value="{{ department.id }}">{{ department.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success w-100">注册</button>
+        </form>
+
+        <a href="/user_manage" class="btn btn-secondary mt-3">返回用户管理</a>
+    </div>
+</div>
+{% endblock %}

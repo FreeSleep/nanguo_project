@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>欢迎使用海南南国食品项目管理系统</h1>
+
+<p>当前用户：{{ session.username }} ({{ session.role }})</p>
+<p>所属部门：{{ current_department_name or '未设置' }}</p>
+
+<div class="mt-4">
+    {% if session.role == '普通员工' %}
+        <a href="/messages" class="btn btn-warning btn-lg">📬 站内消息中心</a>
+        <a href="/project_submit" class="btn btn-primary btn-lg">📝 新建项目申报</a>
+        <a href="/dashboard" class="btn btn-primary btn-lg">📊 项目看板</a>
+        <a href="/my_projects" class="btn btn-info btn-lg">📋 查看我的项目</a>
+    {% endif %}
+
+    {% if session.role == '部门负责人' %}
+        <a href="/messages" class="btn btn-warning btn-lg">📬 站内消息中心</a>
+        <a href="/project_submit" class="btn btn-primary btn-lg">📝 新建项目申报</a>
+        <a href="/approval_list" class="btn btn-success btn-lg">✅ 待审批项目</a>
+        <a href="/acceptance_list" class="btn btn-warning btn-lg">📦 待验收项目</a>
+        <a href="/my_projects" class="btn btn-info btn-lg">📋 查看我的项目</a>
+        <a href="/dashboard" class="btn btn-primary btn-lg">📊 项目看板</a>
+        <a href="/view_projects" class="btn btn-info btn-lg">📋 查看部门项目</a>
+    {% endif %}
+
+    {% if session.role == '公司领导' %}
+        <a href="/messages" class="btn btn-warning btn-lg">📬 站内消息中心</a>
+        <a href="/project_submit" class="btn btn-primary btn-lg">📝 新建项目申报</a>
+        <a href="/decision_list" class="btn btn-danger btn-lg">🎯 待决策项目</a>
+        <a href="/my_projects" class="btn btn-info btn-lg">📋 查看我的项目</a>
+        <a href="/dashboard" class="btn btn-primary btn-lg">📊 项目看板</a>
+
+        <a href="/view_projects" class="btn btn-info btn-lg">📋 查看公司项目</a>
+    {% endif %}
+
+    {% if session.role == '管理员' %}
+        <a href="/user_manage" class="btn btn-secondary btn-lg">👥 用户管理</a>
+        <a href="/view_projects" class="btn btn-info btn-lg">📋 查看公司项目</a>
+        <a href="/dashboard" class="btn btn-primary btn-lg">📊 项目看板</a>
+        <a href="/operation_logs" class="btn btn-secondary btn-lg">📜 操作日志</a>
+    {% endif %}
+</div>
+
+<a href="/logout" class="btn btn-outline-danger mt-4">退出登录</a>
+{% endblock %}

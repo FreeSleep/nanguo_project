@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📋 项目历史记录：{{ project.title }}</h2>
+
+<!-- 申报信息 -->
+<h4>📄 申报信息</h4>
+<p><strong>申报人：</strong>{{ project.proposer_name }} | <strong>当前阶段：</strong>{{ project.current_stage }}</p>
+
+<!-- 审批记录 -->
+<h4>✅ 审批记录</h4>
+{% if approvals %}
+    {% for a in approvals %}
+    <div class="mb-3 border p-3 bg-light rounded">
+        <strong>{{ a.approvaler_name }}</strong>（{{ a.result }}）
+        <span class="text-muted float-end">{{ a.create_time }}</span>
+        {% if a.opinion %}<br><small>意见：{{ a.opinion }}</small>{% endif %}
+    </div>
+    {% endfor %}
+{% else %}
+    <p class="text-muted">暂无审批记录</p>
+{% endif %}
+
+<!-- 决策记录（独立板块） -->
+<h4>🎯 决策记录</h4>
+{% if decisions %}
+    {% for d in decisions %}
+    <div class="mb-3 border p-3 bg-light rounded">
+        <strong>{{ d.decisioner_name }}</strong>（{{ d.result }}）
+        <span class="text-muted float-end">{{ d.create_time }}</span>
+        {% if d.opinion %}<br><small>意见：{{ d.opinion }}</small>{% endif %}
+    </div>
+    {% endfor %}
+{% else %}
+    <p class="text-muted">暂无决策记录</p>
+{% endif %}
+
+<!-- 验收记录（独立板块） -->
+<h4>📦 验收记录</h4>
+{% if acceptances %}
+    {% for a in acceptances %}
+    <div class="mb-3 border p-3 bg-light rounded">
+        <strong>{{ a.acceptancer_name }}</strong>（{{ a.result }}）
+        <span class="text-muted float-end">{{ a.create_time }}</span>
+        {% if a.opinion %}<br><small>意见：{{ a.opinion }}</small>{% endif %}
+    </div>
+    {% endfor %}
+{% else %}
+    <p class="text-muted">暂无验收记录</p>
+{% endif %}
+
+<!-- 阶段汇报记录 -->
+<h4>📝 阶段汇报记录</h4>
+{% if reports %}
+    {% for r in reports %}
+    <div class="mb-3 border p-3 bg-light rounded">
+        <strong>{{ r.reporter_name }}</strong>
+        <span class="text-muted float-end">{{ r.create_time }}</span>
+        <p class="mt-2">{{ r.content }}</p>
+    </div>
+    {% endfor %}
+{% else %}
+    <p class="text-muted">暂无阶段汇报</p>
+{% endif %}
+
+<div class="mt-4">
+    <a href="javascript:history.go(-1)" class="btn btn-secondary">← 返回上一个页面</a>
+    <a href="/dashboard" class="btn btn-primary">返回项目看板</a>
+</div>
+
+{% endblock %}

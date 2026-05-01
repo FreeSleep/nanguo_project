@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📊 项目看板（已完成项目）</h2>
+
+{% if projects %}
+<div class="row">
+    {% for p in projects %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ p.title }}</h5>
+                <p class="card-text">
+                    <strong>申报人：</strong>{{ p.proposer_name }}<br>
+                    <strong>所属部门：</strong>{{ p.department_name or '未设置' }}<br>
+                    <strong>完成时间：</strong>{{ p.create_time }}
+                </p>
+                <span class="badge bg-success">已完成</span>
+
+                <a href="/project_history/{{ p.id }}" class="btn btn-info btn-sm mt-3">查看历史记录</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- 分页导航 -->
+<nav aria-label="项目看板分页" class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if page > 1 %}
+            <li class="page-item">
+                <a class="page-link" href="/dashboard?page={{ page - 1 }}">上一页</a>
+            </li>
+        {% endif %}
+
+        {% for p in range(1, total_pages + 1) %}
+            <li class="page-item {% if p == page %}active{% endif %}">
+                <a class="page-link" href="/dashboard?page={{ p }}">{{ p }}</a>
+            </li>
+        {% endfor %}
+
+        {% if page < total_pages %}
+            <li class="page-item">
+                <a class="page-link" href="/dashboard?page={{ page + 1 }}">下一页</a>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+
+<p class="text-center text-muted">第 {{ page }} 页 / 共 {{ total_pages }} 页（每页 {{page_number}} 个项目）</p>
+
+{% else %}
+<p class="text-muted">暂无已完成项目。</p>
+{% endif %}
+
+<a href="/" class="btn btn-secondary">返回首页</a>
+{% endblock %}

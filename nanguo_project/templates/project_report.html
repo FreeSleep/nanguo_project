@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📝 阶段汇报 - {{ project.title }}</h2>
+<form method="post">
+    <textarea name="report_text" class="form-control" rows="6" placeholder="请输入本次阶段汇报内容..." required></textarea>
+    <button type="submit" class="btn btn-primary mt-3">提交汇报</button>
+</form>
+<a href="/my_projects" class="btn btn-secondary mt-3">返回我的项目</a>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>🎯 项目决策</h2>
+
+<div class="card">
+    <div class="card-body">
+        <h4>{{ project.title }}</h4>
+        <p><strong>申报人：</strong>{{ project.proposer_name }}</p>
+        <p><strong>所属部门：</strong>{{ project.department_name or '未设置' }}</p>
+        <p><strong>当前阶段：</strong>{{ project.project_stage }}</p>
+        <p><strong>项目描述：</strong>{{ project.project_text or '无描述' }}</p>
+    </div>
+</div>
+
+<form method="POST" class="mt-4">
+    <div class="mb-3">
+        <label class="form-label">决策结果</label>
+        <select name="result" class="form-select" required>
+            <option value="">请选择...</option>
+            <option value="同意">同意</option>
+            <option value="否决">否决</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">决策意见（可选）</label>
+        <textarea name="decision_text" class="form-control" rows="4" placeholder="请输入决策意见..."></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-danger">提交决策</button>
+    <a href="/decision_list" class="btn btn-secondary">返回待决策列表</a>
+</form>
+
+{% endblock %}

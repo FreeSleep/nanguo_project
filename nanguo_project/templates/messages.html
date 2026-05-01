@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📬 站内消息通知中心</h2>
+
+{% if messages %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>时间</th>
+            <th>发送人</th>
+            <th>消息内容</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for msg in messages %}
+        <tr>
+            <td>{{ msg.create_time }}</td>
+            <td>{{ msg.sender_name or '系统' }}</td>
+            <td>{{ msg.message_text }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- 分页导航 -->
+<nav aria-label="消息分页">
+    <ul class="pagination">
+        {% if page > 1 %}
+            <li class="page-item">
+                <a class="page-link" href="/messages?page={{ page - 1 }}">上一页</a>
+            </li>
+        {% endif %}
+
+        {% for p in range(1, total_pages + 1) %}
+            <li class="page-item {% if p == page %}active{% endif %}">
+                <a class="page-link" href="/messages?page={{ p }}">{{ p }}</a>
+            </li>
+        {% endfor %}
+
+        {% if page < total_pages %}
+            <li class="page-item">
+                <a class="page-link" href="/messages?page={{ page + 1 }}">下一页</a>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+
+<p class="text-muted">第 {{ page }} 页 / 共 {{ total_pages }} 页（每页 {{ per_page }} 条）</p>
+
+{% else %}
+<p class="text-muted">暂无消息。</p>
+{% endif %}
+
+<a href="/" class="btn btn-secondary">返回首页</a>
+{% endblock %}

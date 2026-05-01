@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>🗂 用户管理（管理员）</h2>
+
+<!-- 新增部门 -->
+<div class="mb-4">
+    <form method="post" action="/add_department" class="row g-3">
+        <div class="col-auto">
+            <input type="text" name="department_name" class="form-control" placeholder="输入新部门名称" required>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-success">新增部门</button>
+        </div>
+    </form>
+</div>
+
+<!-- 搜索框 -->
+<div class="mb-4">
+    <form method="get" class="d-flex gap-2">
+        <input type="text" name="search" value="{{ search or '' }}"
+               class="form-control" placeholder="搜索用户名或角色" style="max-width: 300px;">
+        <button type="submit" class="btn btn-primary">🔍 搜索</button>
+        {% if search %}
+        <a href="/user_manage" class="btn btn-secondary">清除搜索</a>
+        {% endif %}
+    </form>
+</div>
+
+<!-- 批量修改表单 -->
+<form method="post" action="/many_update_users" id="batchForm">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>用户名</th>
+                <th>角色</th>
+                <th>所属部门</th>
+                <th>状态</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.id }}</td>
+                <td>{{ u.username }}</td>
+
+                <!-- 角色 -->
+                <td>
+                    {% if u.role == '管理员' %}
+                        <span class="badge bg-danger">管理员（不可修改）</span>
+                    {% else %}
+                        <select name="role_{{ u.id }}" class="form-control">
+                            <option value="普通员工" {% if u.role == '普通员工' %}selected{% endif %}>普通员工</option>
+                            <option value="部门负责人" {% if u.role == '部门负责人' %}selected{% endif %}>部门负责人</option>
+                            <option value="公司领导" {% if u.role == '公司领导' %}selected{% endif %}>公司领导</option>
+                        </select>
+                    {% endif %}
+                </td>
+
+                <!-- 所属部门 -->
+                <td>
+                    {% if u.role == '管理员' %}
+                        <span class="badge bg-danger">管理员（不可更改）</span>
+                    {% else %}
+                        <select name="department_{{ u.id }}" class="form-control">
+                            {% for department in departments %}
+                            <option value="{{ department.id }}" {% if u.department_id == department.id %}selected{% endif %}>{{ department.name }}</option>
+                            {% endfor %}
+                        </select>
+                    {% endif %}
+                </td>
+
+                <!-- 状态 -->
+                <td>
+                    <select name="status_{{ u.id }}" class="form-control">
+                        <option value="正常" {% if u.status == '正常' %}selected{% endif %}>正常</option>
+                        <option value="请假" {% if u.status == '请假' %}selected{% endif %}>请假</option>
+                        <option value="出差" {% if u.status == '出差' %}selected{% endif %}>出差</option>
+                    </select>
+                </td>
+
+                <!-- 操作 -->
+                <td>
+                    {% if u.role == '管理员' %}
+                        <span class="badge bg-secondary">不可注销</span>
+                    {% else %}
+                        <button type="button"
+                                onclick="if(confirm('⚠️ 确定永久注销用户 【{{ u.username }}】 吗？')) window.location='/delete_user/{{ u.id }}'"
+                                class="btn btn-danger btn-sm">注销</button>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="mt-4 d-flex justify-content-between align-items-center">
+        <div class="d-flex gap-2">
+            <a href="/register" class="btn btn-success">注册新用户</a>
+        </div>
+        <button type="button" onclick="if(confirm('⚠️ 确认保存所有修改吗？')) document.getElementById('batchForm').submit();"
+                class="btn btn-danger">确认更改</button>
+    </div>
+
+    <a href="/" class="btn btn-secondary mt-3">返回首页</a>
+</form>
+{% endblock %}

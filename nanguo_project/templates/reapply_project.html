@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>🔄 重新申请审批 - 编辑项目信息</h2>
+
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">项目名称</label>
+        <input type="text" name="title" class="form-control" value="{{ project.title }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">项目描述</label>
+        <textarea name="reapply_project_text" class="form-control" rows="5">{{ project.reapply_project_text or '' }}</textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">相关审批部门</label>
+        <select name="department_id" class="form-select" required>
+            {% for department in departments %}
+                <option value="{{ department.id }}" {% if department.id == project.department_id %}selected{% endif %}>
+                    {{ department.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-success">提交重新申请</button>
+    <a href="/my_projects" class="btn btn-secondary">取消</a>
+</form>
+{% endblock %}

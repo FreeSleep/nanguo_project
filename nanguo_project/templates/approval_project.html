@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>审批项目：{{ project.title }}</h2>
+<p><strong>申报人：</strong> {{ project.proposer_name }}</p>
+<p><strong>项目描述：</strong> {{ project.description }}</p>
+
+<form method="post">
+    <div class="mb-3">
+        <label>审批意见（必填）</label>
+        <textarea name="opinion" class="form-control" rows="4" required></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>审批结果</label>
+        <select name="result" class="form-select">
+            <option value="同意">同意</option>
+            <option value="驳回">驳回</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-lg">提交审批</button>
+</form>
+
+<a href="/approval_list" class="btn btn-secondary mt-3">返回列表</a>
+{% endblock %}

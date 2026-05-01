@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📦 验收决策 - {{ project.title }}</h2>
+<p><strong>申报人：</strong>{{ project.proposer_name }} | <strong>当前阶段：</strong>验收</p>
+
+<!-- 显示已有的阶段汇报 -->
+<h4>阶段汇报记录</h4>
+{% if reports %}
+    {% for r in reports %}
+    <div class="border p-3 mb-3 bg-light">
+        <strong>{{ r.reporter_name }}</strong> <span class="text-muted">{{ r.create_time }}</span><br>
+        {{ r.project_reports_text }}
+    </div>
+    {% endfor %}
+{% else %}
+<p class="text-muted">暂无阶段汇报</p>
+{% endif %}
+
+<form method="post">
+    <div class="mb-3">
+        <label>验收意见</label>
+        <textarea name="acceptance_text" class="form-control" rows="4" placeholder="请输入验收意见（必填）" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label>验收结果</label>
+        <select name="result" class="form-control" required>
+            <option value="通过">✅ 通过（项目完成）</option>
+            <option value="打回">❌ 打回（需修改后再次申请）</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary btn-lg w-100">提交验收决策</button>
+</form>
+
+<a href="/acceptance_list" class="btn btn-secondary mt-3">返回待验收列表</a>
+{% endblock %}

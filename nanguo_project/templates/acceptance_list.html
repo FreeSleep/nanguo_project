@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📦 待验收项目（部门负责人）</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>项目名称</th>
+            <th>申报人</th>
+            <th>所属部门</th>
+            <th>阶段汇报</th>
+            <th>剩余天数</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in projects %}
+        <tr>
+            <td>{{ p.title }}</td>
+            <td>{{ p.proposer_name }}</td>
+            <td>{{ p.department_name or '未设置' }}</td>
+            <td>
+                <a href="/project_history/{{ p.id }}" class="btn btn-info btn-sm">查看汇报</a>
+            </td>
+            <td>
+                {% if p.remaining_days >= 5 %}
+                    <span class="badge bg-success">{{ p.remaining_days }} 天</span>
+                {% elif p.remaining_days >= 3 %}
+                    <span class="badge bg-warning">{{ p.remaining_days }} 天</span>
+                {% elif p.remaining_days >= 1 %}
+                    <span class="badge bg-danger">{{ p.remaining_days }} 天</span>
+                {% else %}
+                    <span class="badge bg-secondary">已过期</span>
+                {% endif %}
+            </td>
+            <td>
+                    <a href="/acceptance_project/{{ p.id }}" class="btn btn-success btn-sm">立即验收</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="/" class="btn btn-secondary">返回首页</a>
+{% endblock %}
